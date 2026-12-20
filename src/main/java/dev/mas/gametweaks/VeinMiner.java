@@ -18,7 +18,10 @@ final class VeinMiner {
 	static void handle(ServerLevel level, ServerPlayer player, BlockPos origin, BlockState broken) {
 		Config cfg = GameTweaks.CONFIG;
 		if (!cfg.veinMinerEnabled) return;
-		if (cfg.veinRequireKey && !GameTweaks.VEIN_HELD.contains(player.getUUID())) return;
+		boolean keyHeld = GameTweaks.VEIN_HELD.contains(player.getUUID());
+		// always-on: holding the key pauses it. otherwise: only works while held.
+		boolean active = cfg.veinAlwaysOn ? !keyHeld : keyHeld;
+		if (!active) return;
 
 		ItemStack tool = player.getMainHandItem();
 		if (!tool.is(ItemTags.PICKAXES) || !tool.isCorrectToolForDrops(broken)) return;

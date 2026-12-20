@@ -14,19 +14,22 @@ public class GameTweaksClient implements ClientModInitializer {
 		KeyMapping.Category.register(Identifier.fromNamespaceAndPath("gametweaks", "main"));
 
 	private static KeyMapping veinKey;
+	private static KeyMapping settingsKey;
 	private boolean lastSent = false;
 
 	@Override
 	public void onInitializeClient() {
 		veinKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.gametweaks.vein_miner",
-			InputConstants.Type.KEYBOARD,
-			InputConstants.KEY_V,
-			CATEGORY
-		));
+			"key.gametweaks.vein_miner", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, CATEGORY));
+		settingsKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+			"key.gametweaks.settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY));
 
-		// tell the server whenever the held/not-held state changes
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			// open settings page
+			while (settingsKey.consumeClick()) {
+				client.gui.setScreen(new SettingsScreen());
+			}
+			// tell the server whenever the vein key state changes
 			if (client.player == null) { lastSent = false; return; }
 			boolean down = veinKey.isDown();
 			if (down != lastSent) {

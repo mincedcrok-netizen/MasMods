@@ -25,7 +25,7 @@ final class TreeMiner {
 		if (!player.getMainHandItem().is(ItemTags.AXES)) return;
 		Block logBlock = broken.getBlock();
 
-		// 1) all connected logs of the same type, never going below the log you broke
+		// 1) all connected logs of the same type, above AND below the log you broke
 		Set<BlockPos> visited = new HashSet<>();
 		LinkedHashSet<BlockPos> logs = new LinkedHashSet<>();
 		ArrayDeque<BlockPos> queue = new ArrayDeque<>();
@@ -36,7 +36,7 @@ final class TreeMiner {
 			for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
 				if (dx == 0 && dy == 0 && dz == 0) continue;
 				BlockPos n = p.offset(dx, dy, dz);
-				if (n.getY() < origin.getY()) continue;
+				if (Math.abs(n.getY() - origin.getY()) > 48) continue;
 				if (Math.abs(n.getX() - origin.getX()) > 12 || Math.abs(n.getZ() - origin.getZ()) > 12) continue;
 				if (!visited.add(n)) continue;
 				if (level.getBlockState(n).is(logBlock)) {
@@ -101,13 +101,14 @@ final class TreeMiner {
 		if (sapling.isEmpty()) return;
 		Block sap = sapling.get();
 		Item sapItem = sap.asItem();
+		Config cfg = GameTweaks.CONFIG;
 		for (BlockPos p : bases) {
-			if (!level.getBlockState(p).isAir()) continue;
-			if (!level.getBlockState(p.below()).is(BlockTags.DIRT)) continue;
-			BlockState plant = sap.defaultBlockState();
-			if (!plant.canSurvive(level, p)) continue;
-			if (!takeOne(player, sink, sapItem)) return; // out of saplings
-			level.setBlock(p, plant, 3);
+			if (!Replant.canPlant(level, p, sap)) continue;
+			if (cfg.replantFreeSapling || takeOne(player, sink, sapItem)) {
+				Replant.place(level, p, sap);
+			} else {
+				Replant.queue(level, p, sap); // wait for sapling drops from the leaves
+			}
 		}
 	}
 

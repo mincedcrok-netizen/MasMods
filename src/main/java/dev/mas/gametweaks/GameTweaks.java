@@ -46,6 +46,8 @@ public class GameTweaks implements ModInitializer {
 		});
 
 		LeafDecay.init();
+		Replant.init();
+		CropHarvest.init();
 
 		// death coordinates
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {

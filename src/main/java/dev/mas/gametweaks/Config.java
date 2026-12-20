@@ -22,14 +22,18 @@ public class Config {
 	public boolean treeDamageTool = true;
 	/** Crouch while chopping to replant saplings. */
 	public boolean replantOnSneak = true;
+	/** Replant even when no sapling is available (saplings are free). Off = uses your inventory or sapling drops from the leaves. */
+	public boolean replantFreeSapling = false;
+	/** How long (ticks) to wait for sapling drops from decaying leaves before giving up. 600 = 30 seconds. */
+	public int replantWaitTicks = 600;
 	public boolean fastLeafDecay = true;
 	public int leafDecayDelayTicks = 10;
 	public int leafBatchPerTick = 40;
 
 	// ---- vein miner ----
 	public boolean veinMinerEnabled = true;
-	/** true = only while the vein miner key is held, false = always on. */
-	public boolean veinRequireKey = true;
+	/** true = vein miner is always on (hold the key to pause it). false = only while the key is held. */
+	public boolean veinAlwaysOn = true;
 	public int veinMaxBlocks = 64;
 	public boolean veinDamageTool = true;
 	public List<String> veinBlocks = List.of(
@@ -50,12 +54,23 @@ public class Config {
 	/** All extra drops pop out at the block you actually broke. */
 	public boolean pileDrops = true;
 	public boolean deathCoords = true;
+	/** Right-click a fully grown crop to harvest and replant it. */
+	public boolean cropHarvestEnabled = true;
 
 	private transient Set<String> veinSet;
 
 	public Set<String> veinSet() {
 		if (veinSet == null) veinSet = new HashSet<>(veinBlocks);
 		return veinSet;
+	}
+
+	public void save() {
+		try {
+			Path file = FabricLoader.getInstance().getConfigDir().resolve("gametweaks.json");
+			Files.writeString(file, new GsonBuilder().setPrettyPrinting().create().toJson(this));
+		} catch (Exception e) {
+			GameTweaks.LOGGER.error("Could not save gametweaks.json", e);
+		}
 	}
 
 	public static Config load() {
