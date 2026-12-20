@@ -20,7 +20,7 @@ public class GameTweaksClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		veinKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 			"key.gametweaks.vein_miner",
-			InputConstants.Type.KEYSYM,
+			InputConstants.Type.KEYBOARD,
 			InputConstants.KEY_V,
 			CATEGORY
 		));
