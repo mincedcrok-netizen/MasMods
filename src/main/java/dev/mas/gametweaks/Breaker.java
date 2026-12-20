@@ -36,7 +36,7 @@ final class Breaker {
 			} else {
 				for (ItemStack d : drops) Block.popResource(level, pos, d);
 			}
-			state.spawnAfterBreak(level, pos, tool, true); // xp etc.
+			state.spawnAfterBreak(level, pos, tool, true, player); // xp etc.
 			if (damageTool) tool.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 			player.causeFoodExhaustion(cfg.exhaustionPerExtraBlock);
 		}
