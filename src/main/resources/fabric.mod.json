@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "gametweaks",
+  "version": "${version}",
+  "name": "Game Tweaks",
+  "description": "Tree miner, vein miner, drop piling, auto replant and death coordinates.",
+  "authors": ["Mas"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.mas.gametweaks.GameTweaks"],
+    "client": ["dev.mas.gametweaks.client.GameTweaksClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
