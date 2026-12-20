@@ -39,7 +39,6 @@ final class CropHarvest {
 				if (!d.isEmpty()) Block.popResource(level, pos, d);
 			}
 			level.setBlock(pos, reset, 3);
-			sp.swing(hand);
 			return InteractionResult.SUCCESS;
 		});
 	}
