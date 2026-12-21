@@ -41,6 +41,7 @@ public class GameTweaks implements ModInitializer {
 		// block breaking
 		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
 			if (!(world instanceof ServerLevel level) || !(player instanceof ServerPlayer sp)) return;
+			Excavate.handle(level, sp, pos, state);
 			TreeMiner.handle(level, sp, pos, state);
 			VeinMiner.handle(level, sp, pos, state);
 		});

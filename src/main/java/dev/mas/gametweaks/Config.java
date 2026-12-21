@@ -49,6 +49,18 @@ public class Config {
 		"minecraft:ancient_debris"
 	);
 
+	// ---- excavate enchantment ----
+	public boolean excavateEnabled = true;
+	/** 1 = 3x3, 2 = 5x5 */
+	public int excavateRadius = 1;
+	public boolean excavateDamageTool = true;
+	/** Crouch to mine just one block even with Excavate. */
+	public boolean excavatePauseOnSneak = true;
+
+	// ---- client visuals ----
+	/** Fullbright (night vision effect, only on your own screen). Toggle with the Fullbright key. */
+	public boolean fullbright = false;
+
 	// ---- shared ----
 	public float exhaustionPerExtraBlock = 0.01f;
 	/** All extra drops pop out at the block you actually broke. */

@@ -1,5 +1,7 @@
 {
   "key.gametweaks.vein_miner": "Vein Miner (hold to pause / activate)",
+  "key.gametweaks.fullbright": "Toggle Fullbright",
   "key.gametweaks.settings": "Open Game Tweaks settings",
-  "key.category.gametweaks.main": "Game Tweaks"
+  "key.category.gametweaks.main": "Game Tweaks",
+  "enchantment.gametweaks.excavate": "Excavate"
 }

@@ -29,6 +29,7 @@ public class SettingsScreen extends Screen {
 		title.active = false;
 		addRenderableWidget(title);
 
+		toggle("Fullbright", c.fullbright, v -> c.fullbright = v);
 		toggle("Tree miner", c.treeMinerEnabled, v -> c.treeMinerEnabled = v);
 		toggle("Vein miner", c.veinMinerEnabled, v -> c.veinMinerEnabled = v);
 		toggle("Vein always on", c.veinAlwaysOn, v -> c.veinAlwaysOn = v);
@@ -41,6 +42,10 @@ public class SettingsScreen extends Screen {
 		toggle("Death coords", c.deathCoords, v -> c.deathCoords = v);
 		toggle("Tree uses durability", c.treeDamageTool, v -> c.treeDamageTool = v);
 		toggle("Vein uses durability", c.veinDamageTool, v -> c.veinDamageTool = v);
+		toggle("Excavate enchant", c.excavateEnabled, v -> c.excavateEnabled = v);
+		toggle("Crouch pauses Excavate", c.excavatePauseOnSneak, v -> c.excavatePauseOnSneak = v);
+		toggle("Excavate uses durability", c.excavateDamageTool, v -> c.excavateDamageTool = v);
+		cycle("Excavate radius", new int[] {1, 2}, () -> c.excavateRadius, v -> c.excavateRadius = v);
 		cycle("Max tree blocks", new int[] {64, 128, 256, 512}, () -> c.treeMaxBlocks, v -> c.treeMaxBlocks = v);
 		cycle("Max vein blocks", new int[] {16, 32, 64, 128, 256}, () -> c.veinMaxBlocks, v -> c.veinMaxBlocks = v);
 		cycle("Leaf decay delay", new int[] {5, 10, 20, 40}, () -> c.leafDecayDelayTicks, v -> c.leafDecayDelayTicks = v);
@@ -52,7 +57,7 @@ public class SettingsScreen extends Screen {
 	private int[] next() {
 		int gap = 10;
 		int x = (index % 2 == 0) ? this.width / 2 - COL_W - gap / 2 : this.width / 2 + gap / 2;
-		int y = 32 + (index / 2) * 24;
+		int y = 30 + (index / 2) * 22;
 		index++;
 		return new int[] {x, y};
 	}
