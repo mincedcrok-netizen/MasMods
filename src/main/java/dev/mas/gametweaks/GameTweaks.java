@@ -35,6 +35,11 @@ public class GameTweaks implements ModInitializer {
 			UUID id = context.player().getUUID();
 			if (payload.held()) VEIN_HELD.add(id); else VEIN_HELD.remove(id);
 		});
+		// inventory actions (sort / quick stack)
+		PayloadTypeRegistry.serverboundPlay().register(ActionPayload.TYPE, ActionPayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(ActionPayload.TYPE, (payload, context) ->
+			InventoryTools.handle(context.player(), payload.action()));
+
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
 			VEIN_HELD.remove(handler.getPlayer().getUUID()));
 

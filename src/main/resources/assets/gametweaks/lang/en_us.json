@@ -1,6 +1,8 @@
 {
   "key.gametweaks.vein_miner": "Vein Miner (hold to pause / activate)",
   "key.gametweaks.fullbright": "Toggle Fullbright",
+  "key.gametweaks.sort": "Sort inventory",
+  "key.gametweaks.quick_stack": "Quick stack to nearby chests",
   "key.gametweaks.settings": "Open Game Tweaks settings",
   "key.category.gametweaks.main": "Game Tweaks",
   "enchantment.gametweaks.excavate": "Excavate"

@@ -21,7 +21,9 @@ final class TreeMiner {
 
 	static void handle(ServerLevel level, ServerPlayer player, BlockPos origin, BlockState broken) {
 		Config cfg = GameTweaks.CONFIG;
-		if (!cfg.treeMinerEnabled || !broken.is(BlockTags.LOGS)) return;
+		if (!cfg.treeMinerEnabled) return;
+		if (FungusMiner.handle(level, player, origin, broken)) return; // nether trees + huge mushrooms
+		if (!broken.is(BlockTags.LOGS)) return;
 		if (!player.getMainHandItem().is(ItemTags.AXES)) return;
 		Block logBlock = broken.getBlock();
 

@@ -1,6 +1,7 @@
 package dev.mas.gametweaks.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.mas.gametweaks.ActionPayload;
 import dev.mas.gametweaks.GameTweaks;
 import dev.mas.gametweaks.VeinKeyPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -20,6 +21,8 @@ public class GameTweaksClient implements ClientModInitializer {
 	private static KeyMapping veinKey;
 	private static KeyMapping settingsKey;
 	private static KeyMapping fullbrightKey;
+	private static KeyMapping sortKey;
+	private static KeyMapping quickStackKey;
 	private boolean lastSent = false;
 	private boolean fullbrightAdded = false;
 
@@ -31,6 +34,13 @@ public class GameTweaksClient implements ClientModInitializer {
 			"key.gametweaks.settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY));
 		fullbrightKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 			"key.gametweaks.fullbright", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, CATEGORY));
+
+		sortKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+			"key.gametweaks.sort", InputConstants.Type.KEYBOARD, InputConstants.KEY_R, CATEGORY));
+		quickStackKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+			"key.gametweaks.quick_stack", InputConstants.Type.KEYBOARD, InputConstants.KEY_Z, CATEGORY));
+
+		AutoToolSwap.init();
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			// open settings page
@@ -61,6 +71,10 @@ public class GameTweaksClient implements ClientModInitializer {
 				client.player.removeEffect(MobEffects.NIGHT_VISION);
 				fullbrightAdded = false;
 			}
+
+			// inventory actions run on the server
+			while (sortKey.consumeClick()) ClientPlayNetworking.send(new ActionPayload(ActionPayload.SORT));
+			while (quickStackKey.consumeClick()) ClientPlayNetworking.send(new ActionPayload(ActionPayload.QUICK_STACK));
 
 			// tell the server whenever the vein key state changes
 			boolean down = veinKey.isDown();

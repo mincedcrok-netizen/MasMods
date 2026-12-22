@@ -30,6 +30,9 @@ public class Config {
 	public int leafDecayDelayTicks = 10;
 	public int leafBatchPerTick = 40;
 
+	/** Also chop crimson/warped trees and huge mushrooms (with an axe). */
+	public boolean treeMinerFungi = true;
+
 	// ---- vein miner ----
 	public boolean veinMinerEnabled = true;
 	/** true = vein miner is always on (hold the key to pause it). false = only while the key is held. */
@@ -60,6 +63,12 @@ public class Config {
 	// ---- client visuals ----
 	/** Fullbright (night vision effect, only on your own screen). Toggle with the Fullbright key. */
 	public boolean fullbright = false;
+
+	// ---- inventory tools ----
+	/** Hotbar jumps to the fastest tool for the block you start mining (client side). */
+	public boolean autoToolSwap = true;
+	/** Quick Stack looks for chests/barrels this many blocks around you. */
+	public int quickStackRadius = 6;
 
 	// ---- shared ----
 	public float exhaustionPerExtraBlock = 0.01f;
